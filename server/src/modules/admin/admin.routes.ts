@@ -4,6 +4,7 @@ import { pool } from '../../config/db.js';
 import { requireAdmin } from '../../middleware/auth.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { asyncHandler, validateRequest } from '../../middleware/validate.js';
+import { invalidateCache } from '../../utils/cache.js';
 import { formatDateIST } from '../../utils/dates.js';
 import { toSlug } from '../../utils/slug.js';
 import { getStorageStats, runStorageCleanup } from '../maintenance/storage.service.js';
@@ -11,6 +12,18 @@ import { getStorageStats, runStorageCleanup } from '../maintenance/storage.servi
 export const adminRouter = Router();
 
 adminRouter.use(requireAdmin);
+
+// Automatically invalidate cached homepage/taxonomy payload after any successful admin mutation.
+adminRouter.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.on('finish', () => {
+      if (res.statusCode < 400) {
+        invalidateCache('home');
+      }
+    });
+  }
+  next();
+});
 
 const uuidParamSchema = z.object({
   id: z.string().uuid('Invalid record ID.'),

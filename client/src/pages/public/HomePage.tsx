@@ -59,35 +59,70 @@ const RESULT_STATUS_LABELS: Record<string, string> = {
   final_merit: 'Final Merit',
 };
 
+const HOME_CACHE_KEY = 'sarkarisuchi_home_cache_v1';
+
+function readCachedHome(): HomepagePayload | null {
+  try {
+    const raw = sessionStorage.getItem(HOME_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { ts: number; data: HomepagePayload };
+    if (Date.now() - parsed.ts > 15 * 60 * 1000) return null;
+    return parsed.data;
+  } catch {
+    return null;
+  }
+}
+
 export function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [data, setData] = useState<HomepagePayload | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<HomepagePayload | null>(() => readCachedHome());
+  const [loading, setLoading] = useState(() => readCachedHome() === null);
   const [errorState, setErrorState] = useState<{ code: string; message: string } | null>(null);
   const navigate = useNavigate();
 
-  async function loadHome() {
-    setLoading(true);
+  async function loadHome(attempt = 0) {
+    if (!data && attempt === 0) setLoading(true);
     setErrorState(null);
     try {
       const payload = await fetchHomepageData();
       setData(payload);
-    } catch (error) {
-      if (error instanceof ApiClientError) {
-        setErrorState({ code: error.code, message: error.message });
-      } else {
-        setErrorState({
-          code: 'NETWORK_ERROR',
-          message: 'Unable to reach the SarkariSuchi API server. Ensure the backend is running.',
-        });
+      try {
+        sessionStorage.setItem(HOME_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: payload }));
+      } catch {
+        // Ignore storage quota issues
       }
-    } finally {
+      setLoading(false);
+    } catch (error) {
+      const isTransient =
+        !(error instanceof ApiClientError) ||
+        error.status === 502 ||
+        error.status === 503 ||
+        error.status === 504;
+
+      // Silently retry cold-start wakeups in the background before showing an error state
+      if (isTransient && attempt < 3) {
+        const delayMs = [1500, 3000, 5000][attempt] ?? 3000;
+        window.setTimeout(() => void loadHome(attempt + 1), delayMs);
+        return;
+      }
+
+      if (!data) {
+        if (error instanceof ApiClientError) {
+          setErrorState({ code: error.code, message: error.message });
+        } else {
+          setErrorState({
+            code: 'NETWORK_ERROR',
+            message: 'Unable to reach the SarkariSuchi API server. Please try again shortly.',
+          });
+        }
+      }
       setLoading(false);
     }
   }
 
   useEffect(() => {
-    void loadHome();
+    void loadHome(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function handleHeroSearch(event: FormEvent) {

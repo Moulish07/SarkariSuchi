@@ -86,6 +86,12 @@ export function createApp() {
     next();
   };
 
+  // Lightweight liveness probe (zero DB query — keeps Render from 502ing while Neon wakes)
+  app.get('/api/ping', (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ ok: true, ts: Date.now() });
+  });
+
   app.use('/api/health', healthRouter);
   app.use('/api/home', homeRouter);
   app.use('/api/taxonomy', taxonomyRouter);
