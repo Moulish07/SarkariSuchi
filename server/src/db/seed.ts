@@ -69,6 +69,10 @@ const ORGANIZATIONS = [
   { name: 'Tamil Nadu Public Service Commission', short: 'TNPSC', slug: 'tnpsc', type: 'state', state: 'Tamil Nadu', site: 'https://www.tnpsc.gov.in' },
   { name: 'Uttar Pradesh Police Recruitment & Promotion Board', short: 'UP Police', slug: 'up-police', type: 'police', state: 'Uttar Pradesh', site: 'https://uppbpb.gov.in' },
   { name: 'Uttarakhand Subordinate Service Selection Commission', short: 'UKSSSC', slug: 'uksssc', type: 'state', state: 'Uttarakhand', site: 'https://sssc.uk.gov.in' },
+  { name: 'West Bengal Public Service Commission', short: 'WBPSC', slug: 'wbpsc', type: 'state', state: 'West Bengal', site: 'https://psc.wb.gov.in' },
+  { name: 'West Bengal Police Recruitment Board', short: 'WBPRB', slug: 'wbprb', type: 'police', state: 'West Bengal', site: 'https://prb.wb.gov.in' },
+  { name: 'Calcutta High Court', short: 'Calcutta HC', slug: 'calcutta-high-court', type: 'state', state: 'West Bengal', site: 'https://www.calcuttahighcourt.gov.in' },
+  { name: 'West Bengal State Electricity Distribution Company Limited', short: 'WBSEDCL', slug: 'wbsedcl', type: 'psu', state: 'West Bengal', site: 'https://www.wbsedcl.in' },
 ];
 
 async function seedTaxonomy() {
@@ -154,6 +158,7 @@ interface VerifiedJobSeed {
   org: string;
   cat: string;
   state?: string;
+  employmentType?: 'Permanent' | 'Contractual' | 'Apprenticeship' | 'Fellowship' | 'Deputation' | 'Temporary';
   quals: string[];
   totalVacancies?: number | null;
   vacancyLabel?: string;
@@ -1075,6 +1080,156 @@ async function seedVerifiedRecruitments(
         { label: 'Stage-II CBT', value: '2027-04-30', display: '30 Apr 2027 (Tentative)' },
       ],
     },
+
+    // --- WEST BENGAL ---
+    {
+      slug: 'wbsedcl-chief-security-officer-rmp-2026-01',
+      title: 'WBSEDCL Security Posts Recruitment — Advt. RMP/2026/01 (West Bengal)',
+      notificationNumber: 'RMP/2026/01',
+      org: 'wbsedcl',
+      cat: 'psu',
+      state: 'West Bengal',
+      employmentType: 'Contractual',
+      quals: ['graduation', 'other-qualifications'],
+      vacancyLabel: 'Check official notice',
+      qualSummary: 'Contractual Chief Security Officer & allied security roles per WBSEDCL Notification RMP/2026/01 (apply via email as notified).',
+      ageSummary: 'As specified in WBSEDCL Notification RMP/2026/01.',
+      advDate: '2026-12-02',
+      startDate: '2026-12-02',
+      endDate: '2026-12-31',
+      examDateText: 'Email application deadline: 31 Dec 2026 (5:00 PM IST)',
+      applyUrl: 'https://www.wbsedcl.in',
+      pdfUrl: 'https://www.wbsedcl.in',
+      sourceUrl: 'https://www.wbsedcl.in',
+      status: 'open',
+      featured: false,
+      dates: [
+        { label: 'Email Application Opens', value: '2026-12-02', display: '02 Dec 2026' },
+        { label: 'Last Date (Chief Security Officer)', value: '2026-12-31', display: '31 Dec 2026 (5:00 PM IST)' },
+      ],
+    },
+    {
+      slug: 'calcutta-high-court-district-judge-direct-5851-rg',
+      title: 'Calcutta High Court District Judge (Entry Level — Direct Recruitment)',
+      notificationNumber: '5851-RG',
+      org: 'calcutta-high-court',
+      cat: 'judiciary',
+      state: 'West Bengal',
+      quals: ['graduation', 'other-qualifications'],
+      totalVacancies: 11,
+      qualSummary: 'West Bengal Judicial Service — Direct Recruitment for eligible advocates / judicial officers (offline application via Registered / Speed Post).',
+      ageSummary: 'As specified in Calcutta High Court Advt. No. 5851-RG.',
+      advDate: '2026-12-07',
+      startDate: '2026-12-07',
+      endDate: '2027-01-14',
+      examDateText: 'Preliminary Exam date to be notified later',
+      applyUrl: 'https://www.calcuttahighcourt.gov.in',
+      pdfUrl: 'https://www.calcuttahighcourt.gov.in',
+      sourceUrl: 'https://www.calcuttahighcourt.gov.in',
+      status: 'open',
+      featured: true,
+      dates: [
+        { label: 'Notification Date', value: '2026-12-07', display: '07 Dec 2026' },
+        { label: 'Last Date (Offline Receipt)', value: '2027-01-14', display: '14 Jan 2027 (4:30 PM IST)' },
+      ],
+    },
+    {
+      slug: 'calcutta-high-court-district-judge-lce-5852-rg',
+      title: 'Calcutta High Court District Judge (Limited Competitive Exam — LCE)',
+      notificationNumber: '5852-RG',
+      org: 'calcutta-high-court',
+      cat: 'judiciary',
+      state: 'West Bengal',
+      quals: ['graduation', 'other-qualifications'],
+      totalVacancies: 20,
+      qualSummary: 'West Bengal Judicial Service — LCE for serving Civil Judges (Senior Division); submit through proper channel.',
+      ageSummary: 'As specified in Calcutta High Court Advt. No. 5852-RG.',
+      advDate: '2026-12-07',
+      startDate: '2026-12-07',
+      endDate: '2027-01-14',
+      examDateText: 'Preliminary Exam date to be notified later',
+      applyUrl: 'https://www.calcuttahighcourt.gov.in',
+      pdfUrl: 'https://www.calcuttahighcourt.gov.in',
+      sourceUrl: 'https://www.calcuttahighcourt.gov.in',
+      status: 'open',
+      featured: false,
+      dates: [
+        { label: 'Notification Date', value: '2026-12-07', display: '07 Dec 2026' },
+        { label: 'Last Date (Offline Receipt)', value: '2027-01-14', display: '14 Jan 2027 (4:30 PM IST)' },
+      ],
+    },
+    {
+      slug: 'wbpsc-industrial-development-officer-15-2024',
+      title: 'WBPSC Industrial Development Officer (IDO) — Advt. 15/2024',
+      notificationNumber: '15/2024',
+      org: 'wbpsc',
+      cat: 'state-government',
+      state: 'West Bengal',
+      quals: ['graduation', 'diploma'],
+      totalVacancies: 247,
+      qualSummary: 'Degree / Diploma as specified in official WBPSC Advt. No. 15/2024 on psc.wb.gov.in.',
+      ageSummary: 'As specified in WBPSC Advt. No. 15/2024.',
+      advDate: null,
+      startDate: null,
+      endDate: null,
+      examDateText: 'Written Examination: February 2027',
+      applyUrl: 'https://psc.wb.gov.in',
+      pdfUrl: 'https://psc.wb.gov.in',
+      sourceUrl: 'https://psc.wb.gov.in',
+      status: 'closed',
+      featured: false,
+      dates: [
+        { label: 'Written Examination (Scheduled)', value: '2027-02-01', display: 'February 2027' },
+      ],
+    },
+    {
+      slug: 'wbpsc-clerkship-examination-12-2024',
+      title: 'WBPSC Clerkship Examination (LDA / LDC) — Advt. 12/2024',
+      notificationNumber: '12/2024',
+      org: 'wbpsc',
+      cat: 'state-government',
+      state: 'West Bengal',
+      quals: ['10th-pass'],
+      vacancyLabel: 'Check official notice',
+      qualSummary: 'Madhyamik (10th Pass) from WBBSE or equivalent with computer typing proficiency.',
+      ageSummary: 'As specified in WBPSC Advt. No. 12/2024.',
+      advDate: null,
+      startDate: null,
+      endDate: null,
+      examDateText: 'Part-I Objective Exam held 26 & 27 Dec 2026',
+      applyUrl: 'https://psc.wb.gov.in',
+      pdfUrl: 'https://psc.wb.gov.in',
+      sourceUrl: 'https://psc.wb.gov.in',
+      status: 'closed',
+      featured: false,
+      dates: [
+        { label: 'Part-I Objective Exam', value: '2026-12-26', display: '26 & 27 Dec 2026' },
+      ],
+    },
+    {
+      slug: 'wbprb-warder-female-warder-2023',
+      title: 'WBPRB Jail Warder & Female Warder Examination (2023 Cycle)',
+      org: 'wbprb',
+      cat: 'police',
+      state: 'West Bengal',
+      quals: ['10th-pass'],
+      totalVacancies: 130,
+      qualSummary: 'Madhyamik (10th Pass) from WBBSE or equivalent; written test scheduled under WBPRB/NOTICE-2026/35.',
+      ageSummary: 'As specified in the original WBPRB Warder advertisement.',
+      advDate: '2026-12-23',
+      startDate: null,
+      endDate: null,
+      examDateText: 'Written Test: 21 Feb 2027 (Sunday, 12:00 PM – 1:00 PM IST)',
+      applyUrl: 'https://prb.wb.gov.in',
+      pdfUrl: 'https://prb.wb.gov.in',
+      sourceUrl: 'https://prb.wb.gov.in',
+      status: 'closed',
+      featured: false,
+      dates: [
+        { label: 'Exam Schedule Notice (2026/35)', value: '2026-12-23', display: '23 Dec 2026' },
+        { label: 'Written Examination', value: '2027-02-21', display: '21 Feb 2027 (12:00–1:00 PM IST)' },
+      ],
+    },
   ];
 
   for (const job of verifiedJobs) {
@@ -1089,7 +1244,7 @@ async function seedVerifiedRecruitments(
         verification_status, last_verified_at, verified_by_admin_id,
         status, is_published, is_featured, is_sample_data, publication_date, created_by_admin_id
       ) VALUES (
-        $1, $2, $3, $4, $5, $6, 'Permanent',
+        $1, $2, $3, $4, $5, $6, $22,
         $7, $8, $9, $10,
         'Category-wise age relaxation applies as prescribed in the official notification.',
         'Refer to the official recruitment notification PDF for exact fee and exemption rules.',
@@ -1105,6 +1260,7 @@ async function seedVerifiedRecruitments(
       ON CONFLICT (slug) DO UPDATE SET
         title = EXCLUDED.title,
         state = EXCLUDED.state,
+        employment_type = EXCLUDED.employment_type,
         category_id = EXCLUDED.category_id,
         notification_number = EXCLUDED.notification_number,
         total_vacancies = EXCLUDED.total_vacancies,
@@ -1143,6 +1299,7 @@ async function seedVerifiedRecruitments(
         job.status,
         job.featured,
         job.advDate ? `${job.advDate}T09:00:00+05:30` : null,
+        job.employmentType ?? 'Permanent',
       ]
     );
 
@@ -1213,6 +1370,9 @@ async function seedVerifiedRecruitments(
     { org: 'uksssc', cat: 'police', title: 'UKSSSC Police Constable & Fireman Written Exam', type: 'exam_date', date: '2027-04-04', endDate: null, status: 'Tentative', url: 'https://sssc.uk.gov.in' },
     { org: 'aiims', cat: 'medical', title: 'AIIMS NORCET-12 Stage-I CBT', type: 'exam_date', date: '2027-04-10', endDate: null, status: 'Tentative', url: 'https://www.aiimsexams.ac.in' },
     { org: 'aiims', cat: 'medical', title: 'AIIMS NORCET-12 Stage-II CBT', type: 'exam_date', date: '2027-04-30', endDate: null, status: 'Tentative', url: 'https://www.aiimsexams.ac.in' },
+    { org: 'wbsedcl', cat: 'psu', title: 'WBSEDCL Chief Security Officer (RMP/2026/01) Deadline', type: 'application_deadline', date: '2026-12-31', endDate: null, status: 'Applications Open', url: 'https://www.wbsedcl.in' },
+    { org: 'calcutta-high-court', cat: 'judiciary', title: 'Calcutta HC District Judge (5851-RG & 5852-RG) Offline Deadline', type: 'application_deadline', date: '2027-01-14', endDate: null, status: 'Applications Open', url: 'https://www.calcuttahighcourt.gov.in' },
+    { org: 'wbprb', cat: 'police', title: 'WBPRB Jail Warder & Female Warder Written Test', type: 'exam_date', date: '2027-02-21', endDate: null, status: 'Scheduled', url: 'https://prb.wb.gov.in' },
   ];
 
   for (const ev of officialEvents) {
@@ -1277,6 +1437,15 @@ async function seedVerifiedRecruitments(
       org: 'upsc',
       url: 'https://upsc.gov.in',
       publishedAt: '2026-12-20T09:00:00+05:30',
+    },
+    {
+      slug: 'wbprb-advance-notice-2026-33',
+      title: 'WBPRB Advance Notice (2026/33): Upcoming West Bengal Police recruitment',
+      summary: 'WBPRB issued document readiness guidelines on 21 Dec 2026 ahead of upcoming uniformed-department notifications. Keep age, education, caste/EWS, domicile & sports certificates ready. Warder written test is set for 21 Feb 2027.',
+      priority: 'important',
+      org: 'wbprb',
+      url: 'https://prb.wb.gov.in',
+      publishedAt: '2026-12-23T10:00:00+05:30',
     },
     {
       slug: 'state-police-psc-dec-2026-jan-2027',
