@@ -37,17 +37,53 @@ export function createApp() {
       contentSecurityPolicy:
         env.NODE_ENV === 'production'
           ? {
-              directives: {
-                defaultSrc: ["'self'"],
-                scriptSrc: ["'self'"],
-                styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-                fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-                imgSrc: ["'self'", 'data:', 'https:'],
-                connectSrc: ["'self'"],
-                frameAncestors: ["'none'"],
-                baseUri: ["'self'"],
-                formAction: ["'self'"],
-              },
+              directives: env.ADSENSE_ENABLED
+                ? {
+                    defaultSrc: ["'self'"],
+                    scriptSrc: [
+                      "'self'",
+                      "'unsafe-inline'",
+                      'https://pagead2.googlesyndication.com',
+                      'https://*.googlesyndication.com',
+                      'https://*.doubleclick.net',
+                      'https://*.adtrafficquality.google',
+                      'https://*.google.com',
+                    ],
+                    styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+                    fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+                    imgSrc: ["'self'", 'data:', 'https:'],
+                    connectSrc: [
+                      "'self'",
+                      'https://pagead2.googlesyndication.com',
+                      'https://*.googlesyndication.com',
+                      'https://*.doubleclick.net',
+                      'https://*.adtrafficquality.google',
+                      'https://*.google.com',
+                      'https://*.google-analytics.com',
+                    ],
+                    frameSrc: [
+                      "'self'",
+                      'https://googleads.g.doubleclick.net',
+                      'https://*.googlesyndication.com',
+                      'https://*.doubleclick.net',
+                      'https://*.adtrafficquality.google',
+                      'https://*.google.com',
+                    ],
+                    frameAncestors: ["'none'"],
+                    baseUri: ["'self'"],
+                    formAction: ["'self'"],
+                  }
+                : {
+                    defaultSrc: ["'self'"],
+                    scriptSrc: ["'self'"],
+                    styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+                    fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+                    imgSrc: ["'self'", 'data:', 'https:'],
+                    connectSrc: ["'self'"],
+                    frameAncestors: ["'none'"],
+                    baseUri: ["'self'"],
+                    formAction: ["'self'"],
+                  },
             }
           : false,
     })
@@ -90,6 +126,25 @@ export function createApp() {
   app.get('/api/ping', (_req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'no-store');
     res.json({ ok: true, ts: Date.now() });
+  });
+
+  // Public runtime UI config (zero DB query; safe non-secret monetization flags)
+  app.get('/api/config/public', (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    const clientId = env.ADSENSE_CLIENT_ID?.trim() || '';
+    const validClient = /^ca-pub-\d{10,20}$/.test(clientId);
+    res.json({
+      ads: {
+        enabled: env.ADSENSE_ENABLED && validClient,
+        clientId: validClient ? clientId : '',
+        previewSlots: env.AD_PREVIEW_SLOTS,
+        slots: {
+          'home-mid-feed': env.ADSENSE_SLOT_HOME?.trim() || '',
+          'jobs-listing-bottom': env.ADSENSE_SLOT_LISTING?.trim() || '',
+          'job-detail-rail': env.ADSENSE_SLOT_DETAIL?.trim() || '',
+        },
+      },
+    });
   });
 
   app.use('/api/health', healthRouter);

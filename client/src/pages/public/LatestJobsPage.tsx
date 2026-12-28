@@ -523,7 +523,11 @@ export function LatestJobsPage() {
             </>
           )}
 
-          <AdSlot slotId="jobs-listing-bottom" />
+          <AdSlot
+            slotId="jobs-listing-bottom"
+            categorySlug={category || undefined}
+            state={state || undefined}
+          />
         </div>
       </div>
     </div>

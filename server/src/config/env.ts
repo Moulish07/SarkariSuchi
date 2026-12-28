@@ -51,6 +51,19 @@ const envSchema = z.object({
   RETENTION_EVENTS_DAYS: z.coerce.number().int().min(14).max(1825).default(60),
   RETENTION_ANNOUNCEMENTS_DAYS: z.coerce.number().int().min(14).max(1825).default(60),
   RETENTION_INGESTION_LOGS_DAYS: z.coerce.number().int().min(7).max(365).default(14),
+  ADSENSE_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
+  ADSENSE_CLIENT_ID: z.string().optional(),
+  ADSENSE_SLOT_HOME: z.string().optional(),
+  ADSENSE_SLOT_LISTING: z.string().optional(),
+  ADSENSE_SLOT_DETAIL: z.string().optional(),
+  ADSENSE_TXT_LINE: z.string().optional(),
+  AD_PREVIEW_SLOTS: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
 });
 
 const parsed = envSchema.safeParse(process.env);

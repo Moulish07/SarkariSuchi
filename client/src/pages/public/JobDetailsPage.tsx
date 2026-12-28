@@ -662,7 +662,7 @@ export function JobDetailsPage() {
             </p>
           </section>
 
-          <AdSlot slotId="job-detail-rail" />
+          <AdSlot slotId="job-detail-rail" categorySlug={job.category.slug} state={job.state} />
         </aside>
       </div>
 

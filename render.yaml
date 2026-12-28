@@ -61,3 +61,17 @@ services:
         value: "60"
       - key: RETENTION_INGESTION_LOGS_DAYS
         value: "14"
+      - key: ADSENSE_ENABLED
+        value: "false"
+      - key: ADSENSE_CLIENT_ID
+        sync: false
+      - key: ADSENSE_SLOT_HOME
+        sync: false
+      - key: ADSENSE_SLOT_LISTING
+        sync: false
+      - key: ADSENSE_SLOT_DETAIL
+        sync: false
+      - key: ADSENSE_TXT_LINE
+        sync: false
+      - key: AD_PREVIEW_SLOTS
+        value: "false"

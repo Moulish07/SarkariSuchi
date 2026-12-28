@@ -43,6 +43,24 @@ seoRouter.get('/robots.txt', (_req, res) => {
   );
 });
 
+seoRouter.get('/ads.txt', (_req, res) => {
+  const explicitLine = env.ADSENSE_TXT_LINE?.trim();
+  if (explicitLine) {
+    res.type('text/plain; charset=utf-8').send(`${explicitLine}\n`);
+    return;
+  }
+
+  const clientMatch = env.ADSENSE_CLIENT_ID?.trim().match(/^ca-(pub-\d{10,20})$/);
+  if (clientMatch) {
+    res
+      .type('text/plain; charset=utf-8')
+      .send(`google.com, ${clientMatch[1]}, DIRECT, f08c47fec0942fa0\n`);
+    return;
+  }
+
+  res.status(404).type('text/plain; charset=utf-8').send('ads.txt is not configured.\n');
+});
+
 seoRouter.get(
   '/sitemap.xml',
   asyncHandler(async (_req, res) => {
