@@ -7,8 +7,10 @@ import {
   FileText,
   HardHat,
   Landmark,
+  Scale,
   Shield,
   ShieldAlert,
+  Stethoscope,
   TrainFront,
   Users,
 } from 'lucide-react';
@@ -30,6 +32,8 @@ const CATEGORY_ICONS: Record<string, typeof Landmark> = {
   engineering: HardHat,
   police: ShieldAlert,
   psu: Briefcase,
+  medical: Stethoscope,
+  judiciary: Scale,
 };
 
 export function CategoriesPage() {
@@ -71,13 +75,13 @@ export function CategoriesPage() {
         {error ? (
           <EmptyState variant="database" title="Unable to Load Categories" description={error} />
         ) : loading ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="h-32 animate-pulse rounded border border-line bg-surface" />
             ))}
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {categories.map((cat) => {
               const Icon = CATEGORY_ICONS[cat.slug] ?? FileText;
               return (
