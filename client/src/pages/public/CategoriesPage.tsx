@@ -140,12 +140,12 @@ export function CategoriesPage() {
             </span>
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {states.map((region) => (
               <Link
                 key={region}
                 to={`/jobs?state=${encodeURIComponent(region)}`}
-                className="group flex items-center justify-between gap-2 rounded border border-line bg-surface px-3.5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-navy hover:text-navy"
+                className="group flex min-w-0 items-center justify-between gap-2 overflow-hidden rounded border border-line bg-surface px-3.5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-navy hover:text-navy"
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <MapPin

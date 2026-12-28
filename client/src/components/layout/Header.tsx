@@ -54,17 +54,17 @@ export function Header() {
       </div>
 
       {/* Main navigation bar */}
-      <div className="mx-auto flex h-16 max-w-editorial items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-editorial items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-4">
         <BrandLogo />
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <nav className="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1" aria-label="Main navigation">
           {PRIMARY_LINKS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `rounded-sm px-2.5 py-2 text-[13px] font-medium transition-colors ${
+                `whitespace-nowrap rounded-sm px-2 py-2 text-[12px] font-medium transition-colors xl:px-2.5 xl:text-[13px] ${
                   isActive
                     ? 'bg-navy-tint text-navy underline decoration-saffron decoration-2 underline-offset-8'
                     : 'text-ink-subtle hover:bg-canvas hover:text-navy'
@@ -76,7 +76,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setSearchOpen((prev) => !prev)}
@@ -111,13 +111,13 @@ export function Header() {
               <>
                 <Link
                   to="/login"
-                  className="rounded border border-line px-3 py-1.5 text-[13px] font-medium text-navy transition-colors hover:border-navy hover:bg-navy-tint"
+                  className="whitespace-nowrap rounded border border-line px-2.5 py-1.5 text-[12.5px] font-medium text-navy transition-colors hover:border-navy hover:bg-navy-tint xl:px-3 xl:text-[13px]"
                 >
                   Login
                 </Link>
                 <Link
                   to="/register"
-                  className="rounded bg-navy px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-navy-dark"
+                  className="whitespace-nowrap rounded bg-navy px-2.5 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-navy-dark xl:px-3 xl:text-[13px]"
                 >
                   Register
                 </Link>

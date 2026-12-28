@@ -231,22 +231,22 @@ export function ExamCalendarPage() {
 
       {/* Controls */}
       <div className="mt-6 flex flex-col gap-3 rounded border border-line bg-surface p-4 shadow-subtle lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => shiftMonth(-1)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded border border-line text-navy hover:border-navy"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-line text-navy hover:border-navy"
             aria-label="Previous month"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <h2 className="min-w-[165px] text-center font-editorial text-xl font-bold text-navy">
+          <h2 className="min-w-0 flex-1 text-center font-editorial text-lg font-bold text-navy sm:min-w-[165px] sm:flex-none sm:text-xl">
             {MONTH_NAMES[month - 1]} {year}
           </h2>
           <button
             type="button"
             onClick={() => shiftMonth(1)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded border border-line text-navy hover:border-navy"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-line text-navy hover:border-navy"
             aria-label="Next month"
           >
             <ChevronRight className="h-4 w-4" />
@@ -254,20 +254,20 @@ export function ExamCalendarPage() {
           <button
             type="button"
             onClick={() => setMonthYear(defaults.year, defaults.month)}
-            className="ml-1 rounded border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-navy hover:border-navy"
+            className="shrink-0 rounded border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-navy hover:border-navy sm:ml-1"
           >
             Today
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
           <select
             id="calendar-event-type"
             name="eventType"
             aria-label="Filter by event type"
             value={eventType}
             onChange={(e) => updateFilter('eventType', e.target.value)}
-            className="rounded border border-line-strong bg-surface px-2.5 py-2 text-xs"
+            className="w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs"
           >
             <option value="all">All Event Types</option>
             {Object.entries(EVENT_TYPE_META).map(([key, meta]) => (
@@ -281,7 +281,7 @@ export function ExamCalendarPage() {
             aria-label="Filter by organization"
             value={organization}
             onChange={(e) => updateFilter('organization', e.target.value)}
-            className="rounded border border-line-strong bg-surface px-2.5 py-2 text-xs"
+            className="w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs"
           >
             <option value="">All Organizations</option>
             {orgs.map((o) => <option key={o.slug} value={o.slug}>{o.shortName}</option>)}
@@ -292,7 +292,7 @@ export function ExamCalendarPage() {
             aria-label="Filter by category"
             value={category}
             onChange={(e) => updateFilter('category', e.target.value)}
-            className="rounded border border-line-strong bg-surface px-2.5 py-2 text-xs"
+            className="w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs"
           >
             <option value="">All Categories</option>
             {cats.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
@@ -317,7 +317,7 @@ export function ExamCalendarPage() {
       ) : (
         <div className="mt-5 grid items-start gap-8 lg:grid-cols-12">
           {/* Monthly Grid (desktop / tablet) */}
-          <div className="hidden overflow-hidden rounded border border-line bg-surface shadow-subtle sm:block lg:sticky lg:top-24 lg:col-span-8">
+          <div className="hidden min-w-0 overflow-hidden rounded border border-line bg-surface shadow-subtle sm:block lg:sticky lg:top-24 lg:col-span-8">
             <div className="grid grid-cols-7 border-b border-line bg-canvas text-center text-[11px] font-semibold uppercase tracking-wide text-ink-secondary">
               {WEEKDAYS.map((day) => (
                 <div key={day} className="py-2.5">{day}</div>
@@ -336,7 +336,7 @@ export function ExamCalendarPage() {
                     key={cell.iso}
                     type="button"
                     onClick={() => setSelectedDay(isSelected ? null : cell.iso)}
-                    className={`flex min-h-[92px] flex-col items-start p-2 text-left transition-colors ${
+                    className={`flex min-h-[92px] min-w-0 flex-col items-start overflow-hidden p-2 text-left transition-colors ${
                       isSelected ? 'bg-navy-tint ring-2 ring-inset ring-navy' : 'hover:bg-canvas/70'
                     }`}
                   >
@@ -374,7 +374,7 @@ export function ExamCalendarPage() {
           </div>
 
           {/* Chronological Agenda List (mobile primary + desktop side rail) */}
-          <aside className="rounded border border-line bg-surface shadow-subtle lg:col-span-4">
+          <aside className="min-w-0 rounded border border-line bg-surface shadow-subtle lg:col-span-4">
             <div className="flex items-center justify-between border-b border-line bg-navy px-4 py-3 text-white">
               <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.06em]">
                 {selectedDay ? `Events on ${selectedDay}` : `${MONTH_NAMES[month - 1]} Agenda`}

@@ -189,7 +189,7 @@ export function LatestJobsPage() {
           id="filter-org"
           value={organization}
           onChange={(e) => updateParam('organization', e.target.value)}
-          className="mt-1.5 w-full rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
+          className="mt-1.5 w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
         >
           <option value="">All Organizations</option>
           {organizations.map((org) => (
@@ -208,7 +208,7 @@ export function LatestJobsPage() {
           id="filter-category"
           value={category}
           onChange={(e) => updateParam('category', e.target.value)}
-          className="mt-1.5 w-full rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
+          className="mt-1.5 w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
         >
           <option value="">All Categories</option>
           {categories.map((cat) => (
@@ -227,7 +227,7 @@ export function LatestJobsPage() {
           id="filter-qual"
           value={qualification}
           onChange={(e) => updateParam('qualification', e.target.value)}
-          className="mt-1.5 w-full rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
+          className="mt-1.5 w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
         >
           <option value="">All Qualifications</option>
           {qualifications.map((ql) => (
@@ -246,7 +246,7 @@ export function LatestJobsPage() {
           id="filter-state"
           value={state}
           onChange={(e) => updateParam('state', e.target.value)}
-          className="mt-1.5 w-full rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
+          className="mt-1.5 w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
         >
           <option value="">All States &amp; All India</option>
           {states.map((st) => (
@@ -265,7 +265,7 @@ export function LatestJobsPage() {
           id="filter-type"
           value={employmentType}
           onChange={(e) => updateParam('employmentType', e.target.value)}
-          className="mt-1.5 w-full rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
+          className="mt-1.5 w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
         >
           <option value="">All Types</option>
           {EMPLOYMENT_TYPES.map((type) => (
@@ -284,7 +284,7 @@ export function LatestJobsPage() {
           id="filter-status"
           value={status}
           onChange={(e) => updateParam('status', e.target.value)}
-          className="mt-1.5 w-full rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
+          className="mt-1.5 w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
         >
           {STATUS_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -302,7 +302,7 @@ export function LatestJobsPage() {
           id="filter-deadline"
           value={deadline}
           onChange={(e) => updateParam('deadline', e.target.value)}
-          className="mt-1.5 w-full rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
+          className="mt-1.5 w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs text-ink focus:border-navy focus:outline-none"
         >
           {DEADLINE_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -362,8 +362,8 @@ export function LatestJobsPage() {
 
       {/* Search + Sort + Mobile filter toggle */}
       <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center">
-        <form onSubmit={handleSearch} className="flex flex-1 gap-2" role="search">
-          <div className="relative flex-1">
+        <form onSubmit={handleSearch} className="flex min-w-0 flex-1 gap-2" role="search">
+          <div className="relative min-w-0 flex-1">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
               aria-hidden="true"
@@ -386,11 +386,11 @@ export function LatestJobsPage() {
           </button>
         </form>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded border border-line-strong bg-surface px-3 py-2.5 text-xs font-semibold text-navy lg:hidden"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded border border-line-strong bg-surface px-3 py-2.5 text-xs font-semibold text-navy lg:hidden"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             Filters
@@ -408,7 +408,7 @@ export function LatestJobsPage() {
             id="sort-jobs"
             value={sort}
             onChange={(e) => updateParam('sort', e.target.value)}
-            className="rounded border border-line-strong bg-surface px-3 py-2.5 text-xs font-medium text-ink focus:border-navy focus:outline-none"
+            className="min-w-0 flex-1 rounded border border-line-strong bg-surface px-3 py-2.5 text-xs font-medium text-ink focus:border-navy focus:outline-none sm:flex-none"
           >
             {SORT_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -458,7 +458,7 @@ export function LatestJobsPage() {
 
       {/* Two-column layout: Sidebar filters + Results feed */}
       <div className="mt-6 grid gap-8 lg:grid-cols-12">
-        <aside className="hidden lg:col-span-3 lg:block">
+        <aside className="hidden min-w-0 lg:col-span-3 lg:block">
           <div className="sticky top-24 rounded border border-line bg-surface p-4 shadow-subtle">
             <div className="mb-4 flex items-center justify-between border-b border-line pb-2.5">
               <h2 className="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.06em] text-navy">
@@ -479,7 +479,7 @@ export function LatestJobsPage() {
           </div>
         </aside>
 
-        <div className="lg:col-span-9">
+        <div className="min-w-0 lg:col-span-9">
           {error ? (
             <EmptyState variant="database" title="Unable to Load Jobs" description={error} />
           ) : loading ? (

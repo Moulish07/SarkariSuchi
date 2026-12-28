@@ -304,7 +304,7 @@ export function AdminGenericTab({
                     required={f.required}
                     value={String(form[f.name] ?? '')}
                     onChange={(e) => setForm({ ...form, [f.name]: e.target.value })}
-                    className="mt-1 w-full rounded border border-line-strong px-2.5 py-2"
+                    className="mt-1 w-full min-w-0 rounded border border-line-strong px-2.5 py-2"
                   >
                     {!f.required ? <option value="">None</option> : null}
                     {f.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}

@@ -123,9 +123,9 @@ export function ResultsPage() {
       </div>
 
       {/* Filters */}
-      <div className="mt-6 grid gap-3 rounded border border-line bg-surface p-4 shadow-subtle md:grid-cols-12">
-        <form onSubmit={handleSearch} className="flex gap-2 md:col-span-5">
-          <div className="relative flex-1">
+      <div className="mt-6 grid grid-cols-1 gap-3 rounded border border-line bg-surface p-4 shadow-subtle md:grid-cols-12">
+        <form onSubmit={handleSearch} className="flex min-w-0 gap-2 md:col-span-5">
+          <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary" />
             <input
               id="results-search"
@@ -134,12 +134,12 @@ export function ResultsPage() {
               value={draftQuery}
               onChange={(e) => setDraftQuery(e.target.value)}
               placeholder="Search exam name or organization..."
-              className="w-full rounded border border-line-strong bg-canvas py-2 pl-9 pr-3 text-xs focus:border-navy focus:bg-surface focus:outline-none"
+              className="w-full min-w-0 rounded border border-line-strong bg-canvas py-2 pl-9 pr-3 text-xs focus:border-navy focus:bg-surface focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="rounded bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
+            className="shrink-0 rounded bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
           >
             Search
           </button>
@@ -152,7 +152,7 @@ export function ResultsPage() {
           aria-label="Filter by organization"
           value={organization}
           onChange={(e) => updateParam('organization', e.target.value)}
-          className="rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-3"
+          className="w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-3"
         >
           <option value="">All Organizations</option>
           {orgs.map((o) => (
@@ -166,7 +166,7 @@ export function ResultsPage() {
           aria-label="Filter by category"
           value={category}
           onChange={(e) => updateParam('category', e.target.value)}
-          className="rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-2"
+          className="w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-2"
         >
           <option value="">All Categories</option>
           {cats.map((c) => (
@@ -180,7 +180,7 @@ export function ResultsPage() {
           aria-label="Filter by result status"
           value={status}
           onChange={(e) => updateParam('status', e.target.value)}
-          className="rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-2"
+          className="w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-2"
         >
           <option value="all">All Statuses</option>
           <option value="declared">Declared</option>
@@ -207,7 +207,52 @@ export function ResultsPage() {
           />
         ) : (
           <div className="overflow-hidden rounded border border-line bg-surface shadow-subtle">
-            <div className="overflow-x-auto">
+            {/* Mobile stacked card view — avoids horizontal scrolling */}
+            <div className="divide-y divide-line sm:hidden">
+              {items.map((item) => {
+                const badge = STATUS_BADGES[item.resultStatus] ?? STATUS_BADGES.awaited;
+                return (
+                  <article key={item.id} className="space-y-2.5 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-navy">
+                        {item.organization.shortName}
+                      </span>
+                      <Badge className={badge.className}>{badge.label}</Badge>
+                    </div>
+                    <div className="space-y-1">
+                      <h2 className="text-sm font-semibold leading-snug text-ink">
+                        {item.examName}
+                      </h2>
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-secondary">
+                        {item.category ? <span>{item.category.name}</span> : null}
+                        {item.isSampleData ? <SampleDataTag /> : null}
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-2.5">
+                      <span className="text-xs tabular-nums text-ink-secondary">
+                        Announced: <strong className="text-ink">{item.resultDateFormatted ?? 'TBA'}</strong>
+                      </span>
+                      {isSafeHttpUrl(item.resultUrl) ? (
+                        <a
+                          href={item.resultUrl!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded border border-navy px-3 py-1.5 text-xs font-semibold text-navy hover:bg-navy hover:text-white"
+                        >
+                          {item.isSampleData ? 'Sample Link' : 'Check Result'}
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <span className="text-xs text-ink-secondary">Pending</span>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Tablet / Desktop table */}
+            <div className="hidden overflow-x-auto sm:block">
               <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                 <thead className="border-b border-line bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-secondary">
                   <tr>

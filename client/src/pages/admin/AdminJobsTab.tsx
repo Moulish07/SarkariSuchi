@@ -347,13 +347,13 @@ export function AdminJobsTab({ organizations, categories, qualifications, onChan
             </div>
             <div>
               <label className="block font-semibold text-ink">Organization *</label>
-              <select required value={form.organizationId} onChange={(e) => setForm({ ...form, organizationId: e.target.value })} className="mt-1 w-full rounded border border-line-strong px-2.5 py-2">
+              <select required value={form.organizationId} onChange={(e) => setForm({ ...form, organizationId: e.target.value })} className="mt-1 w-full min-w-0 rounded border border-line-strong px-2.5 py-2">
                 {organizations.map((o) => <option key={o.id} value={o.id}>{o.shortName} — {o.name}</option>)}
               </select>
             </div>
             <div>
               <label className="block font-semibold text-ink">Category *</label>
-              <select required value={form.categoryId} onChange={(e) => setForm({ ...form, categoryId: e.target.value })} className="mt-1 w-full rounded border border-line-strong px-2.5 py-2">
+              <select required value={form.categoryId} onChange={(e) => setForm({ ...form, categoryId: e.target.value })} className="mt-1 w-full min-w-0 rounded border border-line-strong px-2.5 py-2">
                 {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </div>

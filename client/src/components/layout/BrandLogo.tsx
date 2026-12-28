@@ -8,7 +8,7 @@ export function BrandLogo({ inverted = false }: BrandLogoProps) {
   return (
     <Link
       to="/"
-      className="inline-flex items-center gap-2.5 focus-visible:outline-saffron"
+      className="inline-flex min-w-0 shrink-0 items-center gap-2 focus-visible:outline-saffron sm:gap-2.5"
       aria-label="SarkariSuchi Home"
     >
       <svg
@@ -54,16 +54,16 @@ export function BrandLogo({ inverted = false }: BrandLogoProps) {
           fillOpacity="0.65"
         />
       </svg>
-      <div className="leading-none">
+      <div className="min-w-0 leading-none">
         <span
-          className={`font-editorial block text-xl font-bold tracking-tight ${
+          className={`font-editorial block truncate text-lg font-bold tracking-tight sm:text-xl ${
             inverted ? 'text-white' : 'text-navy'
           }`}
         >
           SarkariSuchi
         </span>
         <span
-          className={`mt-0.5 block text-[10px] font-medium uppercase tracking-[0.1em] ${
+          className={`mt-0.5 block truncate text-[9px] font-medium uppercase tracking-[0.06em] sm:text-[10px] sm:tracking-[0.09em] ${
             inverted ? 'text-white/75' : 'text-ink-secondary'
           }`}
         >

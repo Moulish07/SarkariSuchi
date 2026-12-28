@@ -41,7 +41,7 @@ function DetailSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded border border-line bg-surface p-5 shadow-subtle sm:p-6">
+    <section className="min-w-0 overflow-hidden rounded border border-line bg-surface p-5 shadow-subtle sm:p-6">
       <div className="flex items-center gap-2 border-b border-line pb-3">
         <Icon className="h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
         <h2 className="font-editorial text-xl font-bold text-navy">{title}</h2>
@@ -217,7 +217,7 @@ export function JobDetailsPage() {
       ) : null}
 
       {/* Top Editorial Summary Header */}
-      <header className="rounded border border-line bg-surface p-5 shadow-subtle sm:p-7">
+      <header className="min-w-0 overflow-hidden rounded border border-line bg-surface p-5 shadow-subtle sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
           <Badge className={tone.className}>{tone.label}</Badge>
           <span className="rounded-sm border border-line bg-canvas px-2 py-0.5 text-[11px] font-medium text-ink-subtle">
@@ -363,7 +363,7 @@ export function JobDetailsPage() {
 
       {/* Main Content + Verification Sidebar */}
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-8">
+        <div className="min-w-0 space-y-6 lg:col-span-8">
           {/* Important Dates Table */}
           <DetailSection title="Important Dates (IST)" icon={Calendar}>
             <div className="overflow-x-auto">
@@ -568,7 +568,7 @@ export function JobDetailsPage() {
         </div>
 
         {/* Right Sidebar: Official Links + Source Verification + Disclaimer */}
-        <aside className="space-y-5 lg:col-span-4">
+        <aside className="min-w-0 space-y-5 lg:col-span-4">
           <section className="rounded border border-line bg-surface p-5 shadow-subtle">
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-navy">
               Official Links &amp; Source

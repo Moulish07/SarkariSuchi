@@ -103,9 +103,9 @@ export function AdmitCardsPage() {
       </div>
 
       {/* Search & Filters */}
-      <div className="mt-6 grid gap-3 rounded border border-line bg-surface p-4 shadow-subtle md:grid-cols-12">
-        <form onSubmit={handleSearch} className="flex gap-2 md:col-span-5">
-          <div className="relative flex-1">
+      <div className="mt-6 grid grid-cols-1 gap-3 rounded border border-line bg-surface p-4 shadow-subtle md:grid-cols-12">
+        <form onSubmit={handleSearch} className="flex min-w-0 gap-2 md:col-span-5">
+          <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary" />
             <input
               id="admit-search"
@@ -114,12 +114,12 @@ export function AdmitCardsPage() {
               value={draftQuery}
               onChange={(e) => setDraftQuery(e.target.value)}
               placeholder="Search examination or organization..."
-              className="w-full rounded border border-line-strong bg-canvas py-2 pl-9 pr-3 text-xs focus:border-navy focus:bg-surface focus:outline-none"
+              className="w-full min-w-0 rounded border border-line-strong bg-canvas py-2 pl-9 pr-3 text-xs focus:border-navy focus:bg-surface focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="rounded bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
+            className="shrink-0 rounded bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navy-dark"
           >
             Search
           </button>
@@ -132,7 +132,7 @@ export function AdmitCardsPage() {
           aria-label="Filter by organization"
           value={organization}
           onChange={(e) => updateParam('organization', e.target.value)}
-          className="rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-3"
+          className="w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-3"
         >
           <option value="">All Organizations</option>
           {orgs.map((o) => (
@@ -146,7 +146,7 @@ export function AdmitCardsPage() {
           aria-label="Filter by category"
           value={category}
           onChange={(e) => updateParam('category', e.target.value)}
-          className="rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-2"
+          className="w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-2"
         >
           <option value="">All Categories</option>
           {cats.map((c) => (
@@ -160,7 +160,7 @@ export function AdmitCardsPage() {
           aria-label="Filter by status"
           value={status}
           onChange={(e) => updateParam('status', e.target.value)}
-          className="rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-2"
+          className="w-full min-w-0 rounded border border-line-strong bg-surface px-2.5 py-2 text-xs md:col-span-2"
         >
           <option value="all">All Statuses</option>
           <option value="released">Released</option>

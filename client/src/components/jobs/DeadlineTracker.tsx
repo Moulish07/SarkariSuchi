@@ -65,7 +65,7 @@ export function DeadlineTracker({ deadlines }: DeadlineTrackerProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.key)}
-              className={`flex items-center justify-center gap-1.5 border-b-2 px-3 py-3 text-xs font-semibold transition-colors sm:justify-start sm:gap-2 sm:px-4 sm:text-[13px] ${
+              className={`flex min-w-0 items-center justify-center gap-1.5 border-b-2 px-2.5 py-3 text-xs font-semibold transition-colors sm:justify-start sm:gap-2 sm:px-4 sm:text-[13px] ${
                 isActive
                   ? `${tab.accentClass} bg-surface`
                   : 'border-transparent text-ink-secondary hover:text-navy'
@@ -114,7 +114,7 @@ export function DeadlineTracker({ deadlines }: DeadlineTrackerProps) {
                 </Link>
               </div>
 
-              <div className="flex shrink-0 items-center gap-3">
+              <div className="flex shrink-0 flex-wrap items-center gap-2.5 sm:gap-3">
                 <span className="flex items-center gap-1 text-xs tabular-nums text-ink-secondary">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   {job.applicationEndDateFormatted ?? 'TBA'}

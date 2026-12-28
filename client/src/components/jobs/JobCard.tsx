@@ -82,27 +82,27 @@ export function JobCard({ job }: JobCardProps) {
       </div>
 
       <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-line pt-3.5 text-xs sm:grid-cols-4">
-        <div>
+        <div className="min-w-0">
           <dt className="flex items-center gap-1 text-ink-secondary">
             <Users className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             Vacancies
           </dt>
-          <dd className="mt-0.5 font-semibold tabular-nums text-ink">
+          <dd className="mt-0.5 truncate font-semibold tabular-nums text-ink">
             {formatVacancies(job.totalVacancies, job.vacancyLabel)}
           </dd>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <dt className="flex items-center gap-1 text-ink-secondary">
             <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             Last Date (IST)
           </dt>
-          <dd className="mt-0.5 font-semibold tabular-nums text-ink">
+          <dd className="mt-0.5 truncate font-semibold tabular-nums text-ink">
             {job.applicationEndDateFormatted ?? 'To be notified'}
           </dd>
         </div>
 
-        <div className="col-span-2 sm:col-span-1">
+        <div className="col-span-2 min-w-0 sm:col-span-1">
           <dt className="flex items-center gap-1 text-ink-secondary">
             <GraduationCap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             Qualification
@@ -112,7 +112,7 @@ export function JobCard({ job }: JobCardProps) {
           </dd>
         </div>
 
-        <div className="col-span-2 sm:col-span-1">
+        <div className="col-span-2 min-w-0 sm:col-span-1">
           <dt className="flex items-center gap-1 text-ink-secondary">
             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             Location

@@ -166,7 +166,7 @@ export function HomePage() {
       <section className="border-b border-line bg-surface">
         <div className="mx-auto max-w-editorial px-4 py-10 sm:px-6 sm:py-14">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8">
+            <div className="min-w-0 lg:col-span-8">
               <p className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-saffron-dark">
                 <span className="h-[2px] w-6 bg-saffron" aria-hidden="true" />
                 All-India &amp; State Recruitment Index
@@ -224,7 +224,7 @@ export function HomePage() {
             </div>
 
             {/* Restrained editorial summary ledger */}
-            <aside className="rounded border border-line bg-canvas p-5 lg:col-span-4">
+            <aside className="min-w-0 rounded border border-line bg-canvas p-5 lg:col-span-4">
               <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-navy">
                 Portal Snapshot (IST)
               </h2>
@@ -305,7 +305,7 @@ export function HomePage() {
 
         {/* Main 2-column editorial layout: Jobs + Deadlines vs Announcements/Admit Cards/Results */}
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="space-y-10 lg:col-span-8">
+          <div className="min-w-0 space-y-10 lg:col-span-8">
             {/* 2. Latest Government Jobs */}
             <section aria-labelledby="latest-jobs-heading">
               <SectionHeading
@@ -424,7 +424,7 @@ export function HomePage() {
           </div>
 
           {/* Right Editorial Rail */}
-          <aside className="space-y-8 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+          <aside className="min-w-0 space-y-8 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
             {/* 8. Important Announcements */}
             <section className="rounded border border-line bg-surface shadow-subtle">
               <div className="flex items-center justify-between border-b border-line bg-navy px-4 py-3 text-white">

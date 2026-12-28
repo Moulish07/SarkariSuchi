@@ -30,13 +30,13 @@ export function Footer() {
     <footer className="mt-16 border-t-4 border-saffron bg-navy text-white">
       <div className="mx-auto max-w-editorial px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
+          <div className="min-w-0 md:col-span-4">
             <BrandLogo inverted />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/80">
               Your structured index to Indian government examinations, recruitment notifications,
               deadlines, admit cards, and official results.
             </p>
-            <div className="mt-5 flex items-center gap-3 text-xs text-white/75">
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-white/75">
               <a
                 href="https://twitter.com"
                 target="_blank"
@@ -64,7 +64,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
+          <div className="grid min-w-0 grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-saffron">
                 Portal
