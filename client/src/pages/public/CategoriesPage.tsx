@@ -7,6 +7,7 @@ import {
   FileText,
   HardHat,
   Landmark,
+  MapPin,
   Scale,
   Shield,
   ShieldAlert,
@@ -16,7 +17,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ApiClientError, fetchTaxonomyCategories } from '@/api/client';
+import { ApiClientError, fetchTaxonomyCategories, fetchTaxonomyStates } from '@/api/client';
 import { DocumentHead } from '@/components/seo/DocumentHead';
 import { EmptyState } from '@/components/ui/EmptyState';
 import type { TaxonomyCategory } from '@/types';
@@ -38,12 +39,16 @@ const CATEGORY_ICONS: Record<string, typeof Landmark> = {
 
 export function CategoriesPage() {
   const [categories, setCategories] = useState<TaxonomyCategory[]>([]);
+  const [states, setStates] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchTaxonomyCategories()
-      .then((res) => setCategories(res))
+    Promise.all([fetchTaxonomyCategories(), fetchTaxonomyStates()])
+      .then(([cats, stateList]) => {
+        setCategories(cats);
+        setStates(stateList);
+      })
       .catch((err) => {
         setError(err instanceof ApiClientError ? err.message : 'Unable to load categories.');
       })
@@ -118,6 +123,45 @@ export function CategoriesPage() {
           </div>
         )}
       </div>
+
+      {!error && states.length > 0 ? (
+        <section className="mt-12 border-t border-line pt-8" aria-labelledby="states-directory-heading">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id="states-directory-heading" className="font-editorial text-2xl font-bold text-navy">
+                Browse by State &amp; Union Territory
+              </h2>
+              <p className="mt-1 text-sm text-ink-secondary">
+                All 28 States, 8 Union Territories, and Central (All India) recruitment boards are active.
+              </p>
+            </div>
+            <span className="text-xs font-semibold tabular-nums text-ink-secondary">
+              {states.length} regions
+            </span>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+            {states.map((region) => (
+              <Link
+                key={region}
+                to={`/jobs?state=${encodeURIComponent(region)}`}
+                className="group flex items-center justify-between gap-2 rounded border border-line bg-surface px-3.5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-navy hover:text-navy"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <MapPin
+                    className={`h-3.5 w-3.5 shrink-0 ${
+                      region === 'All India' ? 'text-saffron-dark' : 'text-ink-secondary group-hover:text-navy'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{region}</span>
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-secondary opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
