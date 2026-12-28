@@ -15,8 +15,12 @@
    - `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` / `ADMIN_SEED_NAME` (used **only** once when running `npm run db:seed` to bootstrap taxonomy + initial super admin; `seed.ts` automatically skips all sample records when `NODE_ENV=production`).
    - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (enables live password-reset email delivery via `nodemailer`; otherwise non-production falls back to `devResetUrl`).
    - Build-time public frontend variables (optional): `VITE_SITE_URL`, `VITE_CONTACT_EMAIL`, `VITE_CONTACT_CORRECTIONS_EMAIL`, `VITE_CONTACT_HOURS` (passed as Docker `--build-arg` or Render env vars before build).
-3. **One-Click Blueprint Option (Render)**:
-   - Push this repository to GitHub and connect it via **Render Dashboard → Blueprints**. [render.yaml](./render.yaml) provisions PostgreSQL 17 (`sarkarisuchi-db`) and the Docker web service (`sarkarisuchi-web`) with `/api/health` checks and auto-generated `SESSION_SECRET`.
+3. **Recommended Hosting: Render (Docker) + Existing Neon PostgreSQL**:
+   - In **Render Dashboard → Blueprints → New Blueprint Instance**, select your GitHub repository (`Moulish07/SarkariSuchi`).
+   - [render.yaml](./render.yaml) creates a single Docker web service (`sarkarisuchi`) that serves both the React frontend and Express API from the same origin (no duplicate Render database is created).
+   - Paste your existing **Neon** `DATABASE_URL` when prompted (`DATABASE_SSL=true` is already set).
+   - After the first deploy gives you your URL (e.g. `https://sarkarisuchi.onrender.com`), set both `CLIENT_ORIGIN` and `PUBLIC_SITE_URL` to that exact URL (no trailing slash) in Render's **Environment** tab so CSRF checks, sitemap links, and cookies match.
+   - *(Since your Neon database is already migrated and seeded, you don't need to re-run `db:migrate` or `db:seed` unless you add future migrations.)*
 4. **Run Migrations & Bootstrap Taxonomy/Admin**:
    ```bash
    npm run db:migrate

@@ -9,7 +9,7 @@ export const pool = new Pool({
   ssl: env.DATABASE_SSL ? { rejectUnauthorized: false } : undefined,
   max: 15,
   idleTimeoutMillis: 30_000,
-  connectionTimeoutMillis: 5_000,
+  connectionTimeoutMillis: 10_000,
 });
 
 pool.on('error', (error) => {
